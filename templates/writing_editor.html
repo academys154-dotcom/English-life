@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Writing - {{ topic.title }}{% endblock %}
+{% block content %}
+<section class="writing-shell">
+  <div class="writing-prompt card"><span class="eyebrow">{{ topic.task_type }}</span><h1>{{ topic.title }}</h1><p>{{ topic.prompt }}</p><div class="writing-meta"><span>Minimum: {{ topic.min_words }} words</span><span id="wordCounter">0 words</span></div></div>
+  <form method="post" class="writing-editor card">
+    <textarea name="essay" id="essayBox" placeholder="Write your essay here..." required></textarea>
+    <div class="editor-actions"><span class="muted">Essay admin panelga yuboriladi.</span><button class="btn dark" type="submit">Submit writing</button></div>
+  </form>
+</section>
+<script>
+const box=document.getElementById('essayBox'), counter=document.getElementById('wordCounter');
+function count(){const words=(box.value.match(/\b[\w'-]+\b/g)||[]).length; counter.textContent=words+' words'; localStorage.setItem('writing_{{ topic.id }}', box.value)}
+box.value=localStorage.getItem('writing_{{ topic.id }}')||''; box.addEventListener('input',count); count();
+</script>
+{% endblock %}

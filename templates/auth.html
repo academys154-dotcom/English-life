@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Sign up' if mode == 'signup' else 'Log in' }} - English Life{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-card">
+    <span class="eyebrow">{{ 'Create account' if mode == 'signup' else 'Welcome back' }}</span>
+    <h1>{{ 'Sign up' if mode == 'signup' else 'Log in' }}</h1>
+    <form method="post" class="clean-form">
+      {% if mode == 'signup' %}<label>Full name<input name="full_name" placeholder="Your full name" required></label>{% endif %}
+      <label>Email<input type="email" name="email" placeholder="you@example.com" required></label>
+      <label>Password<input type="password" name="password" placeholder="At least 6 characters" required></label>
+      <button class="btn dark full" type="submit">{{ 'Create account' if mode == 'signup' else 'Log in' }}</button>
+    </form>
+    {% if mode == 'signup' %}<p class="muted">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>{% else %}<p class="muted">No account? <a href="{{ url_for('signup') }}">Sign up</a></p>{% endif %}
+    <div class="admin-hint"><strong>Default admin:</strong><br>admin@englishlife.local · Admin12345</div>
+  </div>
+</section>
+{% endblock %}

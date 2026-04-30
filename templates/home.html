@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}English Life - IELTS Platform{% endblock %}
+{% block content %}
+<section class="hero-grid">
+  <div class="hero-copy">
+    <span class="eyebrow">Computer-delivered IELTS mock platform</span>
+    <h1>Reading va Listening uchun realroq IELTS mock tajribasi.</h1>
+    <p>Admin PDF va audio yuklaydi, savol tiplarini belgilaydi. Student TRUE/FALSE/NOT GIVEN, ABCD, matching yoki yozma javob bilan test topshiradi, PDF ustida highlight qiladi.</p>
+    <div class="hero-actions">
+      {% if current_user %}<a class="btn dark" href="{{ url_for('dashboard') }}">Open dashboard</a>{% else %}<a class="btn dark" href="{{ url_for('signup') }}">Start as student</a><a class="btn light" href="{{ url_for('login') }}">Log in</a>{% endif %}
+    </div>
+  </div>
+  <div class="hero-panel glass-card">
+    <div class="mock-window">
+      <div class="window-top"><span></span><span></span><span></span></div>
+      <div class="mock-content">
+        <div class="mock-page"></div>
+        <div class="mock-side">
+          <strong>Answer sheet</strong>
+          <div class="dots">{% for i in range(1,17) %}<i></i>{% endfor %}</div>
+          <button>Submit test</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="stats-grid">
+  <div class="stat-card"><span>{{ reading_count }}</span><strong>Reading mocks</strong><p>TRUE/FALSE/NOT GIVEN, ABCD, matching va text javoblar.</p></div>
+  <div class="stat-card"><span>{{ listening_count }}</span><strong>Listening mocks</strong><p>PDF savollar + audio player + javob turlari.</p></div>
+  <div class="stat-card"><span>{{ topics_count }}</span><strong>Writing topics</strong><p>Student essay yozadi, admin feedback beradi.</p></div>
+</section>
+<section class="feature-grid">
+  <article class="card"><h2>CD mock answer sheet</h2><p>Savol turi qanday bo‘lsa, input ham shunday: dropdown, radio, checkbox yoki text.</p></article>
+  <article class="card"><h2>PDF highlighter</h2><p>Student test paytida PDF sahifasida kerakli joyni highlight qilib qo‘yadi.</p></article>
+  <article class="card"><h2>Simple test tools</h2><p>Faqat kerakli funksiyalar: timer, zoom, page jump, audio, highlight va submit.</p></article>
+</section>
+{% endblock %}

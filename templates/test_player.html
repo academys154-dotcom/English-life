@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ test.title }} - English Life Test Player</title>
+  <style>
+:root{--bg:#f5f6f8;--panel:#fff;--ink:#111827;--muted:#667085;--line:#e5e7eb;--soft:#f1f5f9;--dark:#101828;--accent:#2563eb;--green:#16a34a;--red:#dc2626;--yellow:rgba(255,230,0,.34);--shadow:0 18px 55px rgba(16,24,40,.10);--scale:1}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}body.dark{--bg:#0b1220;--panel:#111827;--ink:#f8fafc;--muted:#94a3b8;--line:#253044;--soft:#162033;--shadow:0 18px 55px rgba(0,0,0,.35)}button,input,textarea,select{font:inherit}.top{position:sticky;top:0;z-index:50;min-height:70px;padding:12px 18px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px}body.dark .top{background:rgba(17,24,39,.94)}.brand{min-width:245px}.brand strong{display:block;font-size:16px;letter-spacing:-.03em}.brand span{font-size:12px;color:var(--muted);font-weight:850;text-transform:capitalize}.timer{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:10px 14px;font-size:18px;font-weight:950;letter-spacing:.05em;min-width:100px;text-align:center}.tools{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:13px;min-height:40px;padding:0 13px;font-weight:850;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn:hover{background:var(--soft)}.btn.dark{background:var(--dark);color:#fff;border-color:var(--dark)}body.dark .btn.dark{background:#f8fafc;color:#0b1220}.btn.active{border-color:#facc15;background:#fef9c3;color:#713f12}.layout{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:18px;padding:18px 18px 98px}.status{position:sticky;top:88px;z-index:20;margin-bottom:16px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:14px;display:grid;grid-template-columns:1fr auto;gap:12px;box-shadow:var(--shadow)}body.dark .status{background:rgba(17,24,39,.94)}.progress-text{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:900;margin-bottom:9px}.bar{height:10px;background:var(--soft);border-radius:999px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#111827,#667085);border-radius:999px}.page-select{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:0 10px;font-weight:800}.audio-card{margin-bottom:16px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:var(--shadow)}.audio-card strong{display:block;margin-bottom:8px}.audio-card audio{width:100%}.stack{transform:scale(var(--scale));transform-origin:top center;transition:.16s}.pdf-page{margin:0 auto 26px;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);max-width:1120px}.page-label{display:flex;justify-content:space-between;padding:11px 15px;border-bottom:1px solid var(--line);font-size:12px;font-weight:950;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.page-canvas{position:relative}.pdf-page img{display:block;width:100%;height:auto;user-select:none}.highlight-layer{position:absolute;inset:0;cursor:default}.highlight-mode .highlight-layer{cursor:crosshair}.mark{position:absolute;background:var(--yellow);border:1px solid rgba(202,138,4,.25);border-radius:3px;pointer-events:none}.mark.temp{background:rgba(250,204,21,.25);border-style:dashed}.side{position:sticky;top:88px;height:calc(100vh - 106px);display:grid;grid-template-rows:1fr auto;gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}.card-head{padding:16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.card-head h2{margin:0;font-size:18px;letter-spacing:-.03em}.badge{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:950;color:var(--muted)}.answer-grid{padding:14px;display:grid;grid-template-columns:1fr;gap:10px;overflow:auto;max-height:calc(100vh - 240px)}.cell{border:1px solid var(--line);border-radius:17px;padding:10px;background:linear-gradient(180deg,var(--panel),var(--soft));display:grid;gap:8px}.cell.answered{border-color:#94a3b8}.cell label.q-title{font-size:12px;color:var(--muted);font-weight:950;text-transform:uppercase;letter-spacing:.05em}.cell input[type=text],.cell select{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);min-height:39px;padding:8px 10px;font-weight:850}.choice-row{display:flex;gap:7px;flex-wrap:wrap}.choice{position:relative}.choice input{position:absolute;opacity:0;pointer-events:none}.choice span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-weight:950;cursor:pointer}.choice input:checked+span{background:var(--dark);border-color:var(--dark);color:#fff}body.dark .choice input:checked+span{background:#f8fafc;color:#0b1220}.bottom{position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:12px;align-items:center}body.dark .bottom{background:rgba(17,24,39,.94)}.qscroll{display:flex;gap:7px;overflow:auto;flex:1}.qbtn{width:36px;height:36px;flex:0 0 auto;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--ink);font-weight:950;cursor:pointer}.qbtn:hover{background:var(--dark);color:#fff}.qbtn.answered{box-shadow:inset 0 -4px 0 #94a3b8}.qbtn.correct{background:var(--green);border-color:var(--green);color:#fff}.qbtn.incorrect{background:var(--red);border-color:var(--red);color:#fff}.modal{position:fixed;inset:0;background:rgba(2,6,23,.72);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.box{width:min(820px,96vw);max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:30px;box-shadow:0 30px 100px rgba(0,0,0,.35)}.box-head{padding:22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}.box-head h2{margin:0;font-size:30px;letter-spacing:-.05em}.box-body{padding:22px;display:grid;gap:16px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{border:1px solid var(--line);background:var(--soft);border-radius:18px;padding:16px}.metric span{display:block;color:var(--muted);font-size:12px;font-weight:950;text-transform:uppercase}.metric strong{font-size:30px}.result-row{display:grid;grid-template-columns:48px 1fr 1fr;gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px;font-size:13px}.bad{background:#fef2f2;border-color:#fecaca;color:#7f1d1d}.ok{background:#ecfdf5;border-color:#bbf7d0;color:#14532d}@media(max-width:980px){.layout{grid-template-columns:1fr}.side{position:relative;top:0;height:auto}.answer-grid{max-height:none}.brand{min-width:160px}}@media(max-width:640px){.top{align-items:flex-start;flex-direction:column}.tools{margin-left:0}.status{top:10px;grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.bottom{padding:10px}.btn{padding:0 9px}.result-row{grid-template-columns:1fr}.layout{padding-inline:10px}.brand{min-width:0}.answer-grid{padding:10px}}
+  </style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><strong>{{ test.title }}</strong><span>{{ test.test_type }} · English Life IELTS CD Mock</span></div>
+  <div class="timer" id="timer">--:--</div>
+  <div class="tools">
+    <button class="btn" id="zoomOut" type="button">−</button>
+    <button class="btn" id="zoomIn" type="button">+</button>
+    <button class="btn" id="fitBtn" type="button">Fit</button>
+    <button class="btn" id="highlightBtn" type="button">Highlight</button>
+    <button class="btn" id="clearHighlights" type="button">Clear page</button>
+    <button class="btn" id="darkBtn" type="button">Dark</button>
+    <button class="btn dark" id="submitBtn" type="button">Submit</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section>
+    {% if audio_url %}
+    <div class="audio-card"><strong>Listening audio</strong><audio src="{{ audio_url }}" controls preload="metadata"></audio></div>
+    {% endif %}
+    <div class="status">
+      <div>
+        <div class="progress-text"><span id="progressText">0/{{ test.question_count }} answered</span><span id="saveText">Autosaved</span></div>
+        <div class="bar"><span id="bar"></span></div>
+      </div>
+      <select class="page-select" id="pageSelect"></select>
+    </div>
+    <div class="stack" id="stack">
+      {% for page in pages %}
+        <section class="pdf-page" id="page-{{ page.number }}" data-page="{{ page.number }}">
+          <div class="page-label"><span>Page {{ page.number }}</span><span>Drag on PDF to highlight</span></div>
+          <div class="page-canvas"><img src="{{ page.url }}" alt="Page {{ page.number }}"><div class="highlight-layer" data-page="{{ page.number }}"></div></div>
+        </section>
+      {% endfor %}
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="card">
+      <div class="card-head"><h2>Answer sheet</h2><span class="badge" id="badge">0 done</span></div>
+      <div class="answer-grid" id="grid"></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>Test controls</h2><span class="badge">Ctrl + Enter submit</span></div>
+      <div style="padding:14px;display:grid;gap:10px"><button class="btn" id="clearBtn" type="button">Clear attempt</button><a class="btn" href="{{ url_for('dashboard') }}">Back dashboard</a></div>
+    </section>
+  </aside>
+</main>
+
+<nav class="bottom"><strong>Questions</strong><div class="qscroll" id="qscroll"></div><button class="btn dark" id="submitBtn2" type="button">Submit</button></nav>
+
+<div class="modal" id="modal"><div class="box"><div class="box-head"><div><h2>Test result</h2><p id="resultSub" style="margin:6px 0 0;color:var(--muted)">Your answers were saved.</p></div><button class="btn" id="closeModal" type="button">Close</button></div><div class="box-body"><div class="metrics"><div class="metric"><span>Answered</span><strong id="mAnswered">0</strong></div><div class="metric"><span>Score</span><strong id="mScore">—</strong></div><div class="metric"><span>Band estimate</span><strong id="mBand">—</strong></div></div><div id="results"></div></div></div></div>
+
+<script>
+const TEST_ID={{ test.id }}, COUNT={{ test.question_count }}, DURATION={{ test.duration_minutes }}*60;
+const KEY={{ answer_key|tojson }}, SCHEMA={{ question_schema|tojson }};
+const storage='englishlife_cd_test_'+TEST_ID;
+let state=JSON.parse(localStorage.getItem(storage)||'{}');
+state.answers=state.answers||{}; state.highlights=state.highlights||{}; state.remaining=state.remaining??DURATION; state.started_at=state.started_at||new Date().toISOString(); state.scale=state.scale||1; state.dark=state.dark||false; state.highlightMode=state.highlightMode||false; let submitted=false;
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const grid=$('#grid'), qscroll=$('#qscroll'), bar=$('#bar'), progressText=$('#progressText'), badge=$('#badge'), timer=$('#timer');
+function esc(s){return String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function save(){localStorage.setItem(storage,JSON.stringify(state)); $('#saveText').textContent='Saved '+new Date().toLocaleTimeString()}
+function norm(v){if(Array.isArray(v))return v.map(norm).filter(Boolean).sort().join(',');return String(v||'').trim().toLowerCase().replace(/\s+/g,' ')}
+function answered(){return Object.values(state.answers).filter(v=>Array.isArray(v)?v.length:String(v||'').trim()).length}
+function band(score,total){if(!total)return '—'; const p=score/total*40; if(p>=39)return '9'; if(p>=37)return '8.5'; if(p>=35)return '8'; if(p>=32)return '7.5'; if(p>=30)return '7'; if(p>=26)return '6.5'; if(p>=23)return '6'; if(p>=18)return '5.5'; if(p>=15)return '5'; return '<5'}
+function accepts(user,correct){const u=norm(user);return String(correct||'').split('|').map(norm).includes(u) && u}
+function ruleFor(q){return SCHEMA[String(q)] || {type:'text',options:[]}}
+function valueFor(q){return state.answers[String(q)] ?? ''}
+function setAnswer(q,v){state.answers[String(q)]=v; save(); update()}
+function renderInput(q,rule,val){
+  const type=rule.type||'text', options=rule.options||[];
+  if(type==='tfn'||type==='ynng'||type==='abcd'){
+    return `<div class="choice-row">${options.map(opt=>`<label class="choice"><input type="radio" name="q_${q}" data-q="${q}" value="${esc(opt)}" ${norm(val)===norm(opt)?'checked':''}><span>${esc(opt)}</span></label>`).join('')}</div>`;
+  }
+  if(type==='select'){
+    return `<select data-q="${q}"><option value="">Choose</option>${options.map(opt=>`<option value="${esc(opt)}" ${norm(val)===norm(opt)?'selected':''}>${esc(opt)}</option>`).join('')}</select>`;
+  }
+  if(type==='multi'){
+    const chosen=Array.isArray(val)?val: String(val||'').split(',').map(s=>s.trim()).filter(Boolean);
+    return `<div class="choice-row">${options.map(opt=>`<label class="choice"><input type="checkbox" name="q_${q}" data-q="${q}" value="${esc(opt)}" ${chosen.map(norm).includes(norm(opt))?'checked':''}><span>${esc(opt)}</span></label>`).join('')}</div>`;
+  }
+  return `<input type="text" data-q="${q}" value="${esc(val)}" placeholder="Type answer">`;
+}
+function render(){grid.innerHTML=''; qscroll.innerHTML=''; for(let i=1;i<=COUNT;i++){const q=String(i), val=valueFor(q), rule=ruleFor(q); const cell=document.createElement('div'); cell.className='cell '+(norm(val)?'answered':''); cell.dataset.q=q; cell.innerHTML=`<label class="q-title">Question ${i} · ${esc((rule.type||'text').toUpperCase())}</label>${renderInput(q,rule,val)}`; grid.appendChild(cell); const b=document.createElement('button'); b.className='qbtn '+(norm(val)?'answered':''); b.textContent=i; b.type='button'; b.onclick=()=>{document.querySelector(`[data-q="${i}"]`)?.scrollIntoView({behavior:'smooth',block:'center'}); document.querySelector(`.cell[data-q="${i}"] input,.cell[data-q="${i}"] select`)?.focus()}; qscroll.appendChild(b)} update(); renderHighlights();}
+function update(){const a=answered(); progressText.textContent=`${a}/${COUNT} answered`; badge.textContent=a+' done'; bar.style.width=(a/COUNT*100)+'%'; $$('.cell').forEach(c=>{const v=valueFor(c.dataset.q); c.className='cell '+(norm(v)?'answered':'')}); $$('.qbtn').forEach((b,i)=>{const v=valueFor(String(i+1)); b.className='qbtn '+(norm(v)?'answered':'')})}
+grid.addEventListener('input',e=>{if(e.target.matches('input[type=text]'))setAnswer(e.target.dataset.q,e.target.value)});
+grid.addEventListener('change',e=>{if(e.target.matches('select,input[type=radio]'))setAnswer(e.target.dataset.q,e.target.value); if(e.target.matches('input[type=checkbox]')){const q=e.target.dataset.q; const vals=$$(`input[name="q_${q}"]:checked`).map(x=>x.value); setAnswer(q,vals)}});
+function tick(){const m=Math.floor(state.remaining/60),s=state.remaining%60; timer.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; if(state.remaining>0){state.remaining--; save()} else if(!submitted){submit()}}
+function applyVisual(){document.body.classList.toggle('dark',state.dark); document.body.classList.toggle('highlight-mode',state.highlightMode); $('#highlightBtn').classList.toggle('active',state.highlightMode); document.documentElement.style.setProperty('--scale',state.scale)}
+$('#zoomIn').onclick=()=>{state.scale=Math.min(1.45,state.scale+.08);applyVisual();save()}; $('#zoomOut').onclick=()=>{state.scale=Math.max(.6,state.scale-.08);applyVisual();save()}; $('#fitBtn').onclick=()=>{state.scale=1;applyVisual();save()}; $('#darkBtn').onclick=()=>{state.dark=!state.dark;applyVisual();save()}; $('#highlightBtn').onclick=()=>{state.highlightMode=!state.highlightMode;applyVisual();save()};
+$('#clearBtn').onclick=()=>{if(confirm('Clear this attempt?')){localStorage.removeItem(storage);location.reload()}};
+function currentPage(){return $('#pageSelect').value || '1'}
+$('#clearHighlights').onclick=()=>{const p=currentPage(); state.highlights[p]=[]; save(); renderHighlights()};
+let drag=null;
+function layerPoint(layer,e){const r=layer.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100}}
+function rectFrom(a,b){const left=Math.min(a.x,b.x),top=Math.min(a.y,b.y),width=Math.abs(a.x-b.x),height=Math.abs(a.y-b.y);return {left,top,width,height}}
+function drawMark(layer,mark,temp=false){const d=document.createElement('div');d.className='mark '+(temp?'temp':'');d.style.left=mark.left+'%';d.style.top=mark.top+'%';d.style.width=mark.width+'%';d.style.height=mark.height+'%';layer.appendChild(d);return d}
+function renderHighlights(){ $$('.highlight-layer').forEach(layer=>{layer.innerHTML=''; const page=layer.dataset.page; (state.highlights[page]||[]).forEach(m=>drawMark(layer,m,false))}) }
+document.addEventListener('mousedown',e=>{const layer=e.target.closest('.highlight-layer'); if(!layer||!state.highlightMode)return; e.preventDefault(); drag={layer,page:layer.dataset.page,start:layerPoint(layer,e),temp:null}});
+document.addEventListener('mousemove',e=>{if(!drag)return; const mark=rectFrom(drag.start,layerPoint(drag.layer,e)); if(drag.temp)drag.temp.remove(); drag.temp=drawMark(drag.layer,mark,true)});
+document.addEventListener('mouseup',e=>{if(!drag)return; const mark=rectFrom(drag.start,layerPoint(drag.layer,e)); drag.temp?.remove(); if(mark.width>1&&mark.height>.6){state.highlights[drag.page]=state.highlights[drag.page]||[]; state.highlights[drag.page].push(mark); save()} drag=null; renderHighlights()});
+function submit(){const alreadySubmitted=submitted; submitted=true; let score=null,total=null; if(Object.keys(KEY).length){score=0; total=Object.keys(KEY).length; for(const [q,c] of Object.entries(KEY)){if(accepts(state.answers[q],c))score++}} if(!alreadySubmitted){fetch(`/api/test/${TEST_ID}/submit`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers:state.answers,started_at:state.started_at})}).catch(()=>{})}; $('#mAnswered').textContent=answered(); $('#mScore').textContent=score==null?'—':score+'/'+total; $('#mBand').textContent=score==null?'—':band(score,total); $('#resultSub').textContent=score==null?'Your attempt was saved. No answer key was provided by admin.':'Your attempt was saved and checked with admin answer key.'; let html=''; if(total){html='<div class="results-list">'; for(let i=1;i<=COUNT;i++){const q=String(i), ua=Array.isArray(state.answers[q])?state.answers[q].join(', '):(state.answers[q]||'—'), ca=KEY[q]||'—', ok=KEY[q]&&accepts(state.answers[q],ca); html+=`<div class="result-row ${ok?'ok':'bad'}"><strong>${i}</strong><span>Your: ${esc(ua)}</span><span>Correct: ${esc(ca)}</span></div>`} html+='</div>'} $('#results').innerHTML=html; $('#modal').classList.add('open')}
+$('#submitBtn').onclick=submit; $('#submitBtn2').onclick=submit; $('#closeModal').onclick=()=>$('#modal').classList.remove('open');
+for(let i=1;i<={{ pages|length }};i++){const o=document.createElement('option');o.value=i;o.textContent='Page '+i;$('#pageSelect').appendChild(o)} $('#pageSelect').onchange=e=>document.getElementById('page-'+e.target.value).scrollIntoView({behavior:'smooth'});
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='Enter')submit(); if(e.key==='Escape')$('#modal').classList.remove('open')});
+render(); applyVisual(); tick(); setInterval(tick,1000);
+</script>
+</body></html>

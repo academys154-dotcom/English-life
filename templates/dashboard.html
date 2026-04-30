@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - English Life{% endblock %}
+{% block content %}
+<section class="section-head">
+  <div>
+    <span class="eyebrow">Student dashboard</span>
+    <h1>Welcome, {{ current_user.full_name }}</h1>
+    <p>Reading, Listening va Writing practice bo‘limlari shu yerda.</p>
+  </div>
+</section>
+
+<section class="two-col">
+  <div class="card">
+    <div class="card-title"><h2>Reading mocks</h2><span>{{ reading_tests|length }}</span></div>
+    <div class="rows">
+      {% for test in reading_tests %}
+        <div class="row"><div><strong>{{ test.title }}</strong><span>{{ test.page_count }} pages · {{ test.question_count }} questions · {{ test.duration_minutes }} min</span></div><a class="btn light" href="{{ url_for('test_player', test_id=test.id) }}">Start</a></div>
+      {% else %}<p class="empty">Hali Reading mock yo‘q.</p>{% endfor %}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><h2>Listening mocks</h2><span>{{ listening_tests|length }}</span></div>
+    <div class="rows">
+      {% for test in listening_tests %}
+        <div class="row"><div><strong>{{ test.title }}</strong><span>{{ test.page_count }} pages · {{ test.question_count }} questions · {{ test.duration_minutes }} min{% if test.audio_filename %} · audio{% endif %}</span></div><a class="btn light" href="{{ url_for('test_player', test_id=test.id) }}">Start</a></div>
+      {% else %}<p class="empty">Hali Listening mock yo‘q.</p>{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if other_tests %}
+<section class="card">
+  <div class="card-title"><h2>Other tests</h2><span>{{ other_tests|length }}</span></div>
+  <div class="rows">
+    {% for test in other_tests %}
+      <div class="row"><div><strong>{{ test.title }}</strong><span>{{ test.question_count }} questions · {{ test.duration_minutes }} min</span></div><a class="btn light" href="{{ url_for('test_player', test_id=test.id) }}">Start</a></div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="card">
+  <div class="card-title"><h2>Writing topics</h2><span>{{ topics|length }}</span></div>
+  <div class="rows">
+    {% for topic in topics %}
+      <div class="row"><div><strong>{{ topic.title }}</strong><span>{{ topic.task_type }} · min {{ topic.min_words }} words</span></div><a class="btn light" href="{{ url_for('writing_editor', topic_id=topic.id) }}">Write</a></div>
+    {% else %}<p class="empty">Writing mavzu yo‘q.</p>{% endfor %}
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-title"><h2>My writing feedback</h2><span>{{ submissions|length }}</span></div>
+  <div class="rows">
+    {% for s in submissions %}
+      <div class="feedback-box"><div><strong>{{ s.topic_title }}</strong><span>{{ s.submitted_at }} · {{ s.word_count }} words · {{ s.status }}</span></div>{% if s.feedback %}<p>{{ s.feedback }}</p><b>Score: {{ s.score or '—' }}</b>{% else %}<p class="muted">Admin hali tekshirmagan.</p>{% endif %}</div>
+    {% else %}<p class="empty">Hali essay yuborilmagan.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

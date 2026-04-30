@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel - English Life{% endblock %}
+{% block content %}
+<section class="section-head">
+  <div>
+    <span class="eyebrow">Admin control center</span>
+    <h1>English Life admin panel</h1>
+    <p>Reading va Listening mocklarni CD IELTS uslubidagi savol inputlari bilan yarating.</p>
+  </div>
+</section>
+
+<section class="admin-metrics">
+  <div><span>{{ tests|length }}</span><strong>Tests</strong></div>
+  <div><span>{{ users|length }}</span><strong>Users</strong></div>
+  <div><span>{{ submissions|length }}</span><strong>Writing submissions</strong></div>
+  <div><span>{{ attempts|length }}</span><strong>Recent attempts</strong></div>
+</section>
+
+<section class="admin-grid">
+  <aside class="admin-menu card">
+    <a href="#tests">Reading / Listening tests</a>
+    <a href="#users">Users</a>
+    <a href="#writing">Writing topics</a>
+    <a href="#submissions">Essay feedback</a>
+    <a href="#attempts">Attempts</a>
+    <a href="#settings">Admin account</a>
+  </aside>
+
+  <div class="admin-stack">
+    <section id="tests" class="card">
+      <div class="card-title">
+        <h2>Upload IELTS mock</h2>
+        <span>PDF + optional listening audio → CD mock player</span>
+      </div>
+
+      <form method="post" enctype="multipart/form-data" class="clean-form grid-form">
+        <label>Test title
+          <input name="title" placeholder="IELTS Reading Mock 01" required>
+        </label>
+
+        <label>Test type
+          <select name="test_type" required>
+            <option value="reading">Reading</option>
+            <option value="listening">Listening</option>
+          </select>
+        </label>
+
+        <label>Duration minutes
+          <input type="number" name="duration_minutes" value="60" min="1" max="240" required>
+        </label>
+
+        <label>Question count
+          <input type="number" name="question_count" value="40" min="1" max="120" required>
+        </label>
+
+        <label>PDF file
+          <input type="file" name="pdf" accept="application/pdf,.pdf" required>
+        </label>
+
+        <label>Listening audio, optional
+          <input type="file" name="audio" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.webm">
+        </label>
+
+        <div class="wide schema-auto-box">
+          <label class="inline-check">
+            <input type="checkbox" name="auto_schema" id="autoSchema" checked>
+            <span>PDF ichidagi IELTS instructionlardan savol turini avtomatik aniqlash</span>
+          </label>
+          <button class="btn light" type="button" id="detectSchemaBtn">PDF’dan schema preview qilish</button>
+          <p id="detectStatus" class="tiny-muted">Agar PDF text-layerga ega bo‘lsa, tizim TRUE/FALSE/NOT GIVEN, YES/NO/NOT GIVEN, multiple choice, matching va typed answer savollarni o‘zi ajratadi.</p>
+        </div>
+
+        <label class="wide">Manual correction, optional
+          <textarea name="question_schema" id="questionSchema" rows="9" placeholder="{{ schema_help }}"></textarea>
+        </label>
+
+        <label class="wide">Answer key, optional
+          <textarea name="answer_key" rows="8" placeholder="1=TRUE&#10;2=FALSE&#10;3=NOT GIVEN&#10;6=A&#10;7=C&#10;11=working environment"></textarea>
+        </label>
+
+        <div class="wide schema-guide">
+          <strong>Schema qoida:</strong>
+          <p><code>tfn</code> = TRUE/FALSE/NOT GIVEN, <code>ynng</code> = YES/NO/NOT GIVEN, <code>abcd</code> = A/B/C/D, <code>text</code> = yoziladigan javob, <code>matching:A,B,C</code> = dropdown tanlov. Manual correction yozsangiz, u auto-detect natijasini override qiladi.</p>
+        </div>
+
+        <button class="btn dark wide" type="submit">Upload & build CD mock</button>
+      </form>
+
+      <div class="rows spacious">
+        {% for test in tests %}
+          <div class="row">
+            <div>
+              <strong>{{ test.title }}</strong>
+              <span>{{ test.test_type|capitalize }} · {{ test.page_count }} pages · {{ test.question_count }} questions · {{ test.duration_minutes }} min · {{ test.created_at }}</span>
+              {% if test.audio_filename %}<span>Audio attached</span>{% endif %}
+            </div>
+            <a class="btn light" href="{{ url_for('test_player', test_id=test.id) }}">Open</a>
+          </div>
+        {% else %}
+          <p class="empty">Hali test yo‘q.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="users" class="card">
+      <div class="card-title"><h2>Registered users</h2><span>{{ users|length }}</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Joined</th></tr></thead>
+          <tbody>{% for u in users %}<tr><td>{{ u.id }}</td><td>{{ u.full_name }}</td><td>{{ u.email }}</td><td><span class="tag">{{ u.role }}</span></td><td>{{ u.created_at }}</td></tr>{% endfor %}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="writing" class="card">
+      <div class="card-title"><h2>Writing topics</h2><span>Create and manage</span></div>
+      <form method="post" action="{{ url_for('admin_create_topic') }}" class="clean-form grid-form">
+        <label>Title<input name="title" placeholder="Environment and transport" required></label>
+        <label>Task type<select name="task_type"><option>Task 2</option><option>Task 1</option><option>General Letter</option></select></label>
+        <label>Minimum words<input type="number" name="min_words" value="250" min="50" max="500"></label>
+        <label class="wide">Prompt<textarea name="prompt" placeholder="Write the full IELTS writing question here..." required></textarea></label>
+        <button class="btn dark wide" type="submit">Add writing topic</button>
+      </form>
+      <div class="rows spacious">
+        {% for topic in topics %}
+          <div class="row">
+            <div><strong>{{ topic.title }}</strong><span>{{ topic.task_type }} · min {{ topic.min_words }} words · {{ 'active' if topic.is_active else 'hidden' }}</span><p>{{ topic.prompt }}</p></div>
+            <form method="post" action="{{ url_for('admin_toggle_topic', topic_id=topic.id) }}"><button class="btn light" type="submit">{{ 'Hide' if topic.is_active else 'Show' }}</button></form>
+          </div>
+        {% else %}<p class="empty">Mavzu yo‘q.</p>{% endfor %}
+      </div>
+    </section>
+
+    <section id="submissions" class="card">
+      <div class="card-title"><h2>Writing submissions</h2><span>Check essays</span></div>
+      <div class="rows spacious">
+        {% for s in submissions %}
+          <details class="essay-card" {% if s.status == 'pending' %}open{% endif %}>
+            <summary><strong>{{ s.full_name }}</strong> · {{ s.topic_title }} · {{ s.word_count }} words · <span class="tag">{{ s.status }}</span></summary>
+            <p class="essay-text">{{ s.essay }}</p>
+            <form method="post" action="{{ url_for('admin_feedback', submission_id=s.id) }}" class="clean-form">
+              <label>Feedback<textarea name="feedback" placeholder="Give clear feedback: task response, coherence, vocabulary, grammar...">{{ s.feedback or '' }}</textarea></label>
+              <label>Score<input name="score" placeholder="Band 6.5 / 7.0"></label>
+              <button class="btn dark" type="submit">Send feedback</button>
+            </form>
+          </details>
+        {% else %}<p class="empty">Hali essay kelmagan.</p>{% endfor %}
+      </div>
+    </section>
+
+    <section id="attempts" class="card">
+      <div class="card-title"><h2>Recent test attempts</h2><span>Last 25</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>User</th><th>Type</th><th>Test</th><th>Score</th><th>Submitted</th></tr></thead>
+          <tbody>
+          {% for a in attempts %}
+            <tr><td>{{ a.full_name }}</td><td>{{ a.test_type|capitalize }}</td><td>{{ a.title }}</td><td>{{ a.score if a.score is not none else '—' }}/{{ a.total if a.total is not none else '—' }}</td><td>{{ a.submitted_at }}</td></tr>
+          {% else %}<tr><td colspan="5">No attempts yet.</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="settings" class="card">
+      <div class="card-title"><h2>Admin account</h2><span>Edit login/password</span></div>
+      <form method="post" action="{{ url_for('admin_account') }}" class="clean-form grid-form">
+        <label>Admin name<input name="full_name" value="{{ admin_user.full_name }}" required></label>
+        <label>Admin email<input type="email" name="email" value="{{ admin_user.email }}" required></label>
+        <label class="wide">New password<input type="password" name="password" placeholder="Leave empty to keep old password"></label>
+        <button class="btn dark wide" type="submit">Update admin account</button>
+      </form>
+    </section>
+  </div>
+</section>
+
+<script>
+const detectBtn = document.getElementById('detectSchemaBtn');
+const detectStatus = document.getElementById('detectStatus');
+const schemaBox = document.getElementById('questionSchema');
+if (detectBtn) {
+  detectBtn.addEventListener('click', async () => {
+    const form = detectBtn.closest('form');
+    const pdf = form.querySelector('input[name="pdf"]').files[0];
+    if (!pdf) {
+      detectStatus.textContent = 'Avval PDF tanlang.';
+      return;
+    }
+    detectBtn.disabled = true;
+    detectStatus.textContent = 'PDF o‘qilyapti va IELTS savol turlari aniqlanyapti...';
+    const data = new FormData();
+    data.append('pdf', pdf);
+    data.append('question_count', form.querySelector('input[name="question_count"]').value || '40');
+    data.append('test_type', form.querySelector('select[name="test_type"]').value || 'reading');
+    try {
+      const res = await fetch('{{ url_for("api_detect_schema") }}', { method: 'POST', body: data });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || 'Detect xatosi');
+      schemaBox.value = json.schema_text || '';
+      const blocks = (json.report && json.report.detected_blocks) ? json.report.detected_blocks.length : 0;
+      const warnings = (json.report && json.report.warnings && json.report.warnings.length) ? ' Ogohlantirish: ' + json.report.warnings.join(' ') : '';
+      detectStatus.textContent = `Auto-detect tugadi: ${blocks} ta instruction block topildi.${warnings}`;
+    } catch (err) {
+      detectStatus.textContent = 'Auto-detect ishlamadi: ' + err.message;
+    } finally {
+      detectBtn.disabled = false;
+    }
+  });
+}
+</script>
+{% endblock %}
